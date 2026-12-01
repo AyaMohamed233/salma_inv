@@ -1,0 +1,7 @@
+# Exclude raw/source files in root so Vercel deploys only index.html + assets/
+/*.png
+/*.jpg
+/*.jpeg
+/*.mp4
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+# Exclude raw/source files in root so GitHub & Vercel deploy only index.html + assets/
+/*.png
+/*.jpg
+/*.jpeg
+/*.mp4
+.DS_Store
+Thumbs.db

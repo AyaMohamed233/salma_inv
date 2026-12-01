@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mohamed &amp; Salma — Save The Date · December 20, 2026</title>
+  <meta name="description" content="Together with our families, Mohamed &amp; Salma invite you to celebrate our wedding on Sunday, December 20, 2026 at Aqua House, Nile Corniche, Maadi." />
+  <meta name="theme-color" content="#5A1220" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mohamed &amp; Salma — Save The Date" />
+  <meta property="og:description" content="Sunday, December 20, 2026 · 3:00 PM · Aqua House, Nile Corniche, Maadi" />
+  <meta property="og:image" content="/assets/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mohamed &amp; Salma — Save The Date" />
+  <meta name="twitter:description" content="Sunday, December 20, 2026 · 3:00 PM · Aqua House, Nile Corniche, Maadi" />
+  <meta name="twitter:image" content="/assets/og-preview.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%235A1220'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' fill='%23F6F2EC' font-family='Georgia,serif'%3EM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Alex Brush (calligraphic script), Cormorant Garamond (editorial serif), DM Sans (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=block" rel="stylesheet" />
+
+  <!-- Wait briefly for Google Fonts before showing text so fallback fonts never flash -->
+  <script>
+    (function () {
+      var done = false;
+      function show() {
+        if (done) return;
+        done = true;
+        document.documentElement.classList.add('fonts-ready');
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(show);
+      }
+      setTimeout(show, 1100);
+    })();
+  </script>
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <style>
+    :root {
+      --burgundy: #5A1220;
+      --burgundy-deep: #440C17;
+      --burgundy-soft: #731B2C;
+      --ivory: #F6F2EC;
+      --ivory-warm: #EFE8DE;
+      --ink: #2D161A;
+      --taupe: #6E6560;
+      --gold: #B8965A;
+      --gold-light: #D5BA86;
+      --blush: #E8C2C8;
+      --crimson: #A51C30;
+
+      --font-script: 'Alex Brush', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+      --folio-max: 460px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--ivory);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-serif);
+      color: var(--ink);
+      background-color: var(--ivory);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Desktop editorial stage backdrop */
+    @media (min-width: 768px) {
+      body {
+        background:
+          radial-gradient(circle at 50% 20%, rgba(115, 27, 44, 0.36), transparent 62%),
+          radial-gradient(circle at 18% 82%, rgba(184, 150, 90, 0.16), transparent 52%),
+          linear-gradient(160deg, #3A0A14 0%, #24060D 55%, #1A0409 100%);
+        min-height: 100vh;
+        padding: 28px 16px 48px;
+      }
+    }
+
+    /* Main vertical luxury folio */
+    .folio {
+      position: relative;
+      width: 100%;
+      max-width: var(--folio-max);
+      margin: 0 auto;
+      background-color: var(--ivory);
+      background-image: url('./assets/background.png');
+      background-size: 100% auto;
+      background-repeat: repeat-y;
+      background-position: top center;
+      overflow-x: clip;
+      isolation: isolate;
+    }
+
+    @media (min-width: 768px) {
+      .folio {
+        border-radius: 6px;
+        box-shadow:
+          0 34px 90px rgba(10, 2, 4, 0.62),
+          0 0 0 1px rgba(213, 186, 134, 0.28);
+      }
+    }
+
+    /* Subtle warm ivory paper veil so text contrast is crisp across embossed florals */
+    .folio::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(246, 242, 236, 0.32) 0%,
+        rgba(246, 242, 236, 0.44) 35%,
+        rgba(246, 242, 236, 0.46) 70%,
+        rgba(246, 242, 236, 0.36) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .folio > main,
+    .folio > footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ============================================================
+       REPLAY BUTTON (SCOPED INSIDE HERO TOP-RIGHT CORNER)
+    ============================================================ */
+    .replay-intro-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(90, 18, 32, 0.22);
+      background: rgba(246, 242, 236, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--burgundy);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(45, 22, 26, 0.11);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity 0.5s ease, transform 0.5s ease, background-color 0.2s ease;
+    }
+
+    .replay-intro-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .replay-intro-btn:hover,
+    .replay-intro-btn:focus-visible {
+      background: #FFFFFF;
+      border-color: var(--burgundy);
+      outline: none;
+    }
+
+    .replay-intro-btn svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       PHASE 0 & 1: BURGUNDY EMBOSSED 4-FLAP ENVELOPE OVERLAY
+       (No CSS filter on .env-flap so preserve-3d works cleanly!)
+    ============================================================ */
+    .envelope-stage {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100vw, var(--folio-max));
+      height: 100dvh;
+      z-index: 100;
+      perspective: 1600px;
+      perspective-origin: 50% 50%;
+      overflow: visible;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.85s ease;
+    }
+
+    @media (min-width: 768px) {
+      .envelope-stage {
+        top: 28px;
+        height: min(calc(100dvh - 56px), 860px);
+        border-radius: 6px;
+      }
+    }
+
+    .envelope-stage.is-no-trans,
+    .envelope-stage.is-no-trans .env-flap,
+    .envelope-stage.is-no-trans .envelope-backdrop,
+    .envelope-stage.is-no-trans .envelope-prompt {
+      transition: none !important;
+    }
+
+    .envelope-stage.is-done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope-backdrop {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(45, 8, 16, 0.24), rgba(28, 4, 9, 0.48));
+      transition: opacity 4.6s ease 0.7s;
+      pointer-events: none;
+    }
+
+    .envelope-stage.is-opening .envelope-backdrop {
+      opacity: 0;
+    }
+
+    /* Base flap container: true preserve-3d without filter flattening */
+    .env-flap {
+      position: absolute;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition:
+        transform 5.2s cubic-bezier(0.16, 0.72, 0.22, 1),
+        opacity 1.5s ease 4.0s;
+    }
+
+    .env-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .env-face--front {
+      background-color: var(--burgundy);
+      background-image: url('./assets/envelope-floral.png');
+      background-size: min(100vw, 460px) auto;
+      background-repeat: repeat-y;
+      background-position: center;
+    }
+
+    /* Tactile beveled seam lighting directly on front face */
+    .env-face--front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Warm ivory cotton inner flap lining visible as flaps unfold past 90deg */
+    .env-face--back {
+      background-color: #EFE6D8;
+      background-image:
+        linear-gradient(145deg, rgba(255, 252, 248, 0.62) 0%, rgba(226, 212, 194, 0.65) 100%),
+        url('./assets/background.png');
+      background-size: min(100vw, 460px) auto;
+      background-repeat: repeat-y;
+      background-blend-mode: soft-light;
+    }
+
+    .env-face--back::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 28px rgba(90, 18, 32, 0.14);
+      pointer-events: none;
+    }
+
+    /* --- LEFT & RIGHT FLAPS --- */
+    .env-flap--left {
+      top: 0;
+      left: 0;
+      width: 50.6%;
+      height: 100%;
+      z-index: 2;
+      transform-origin: left center;
+      transition-delay: 0.56s, 4.2s;
+    }
+    .env-flap--left .env-face {
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+    .env-flap--left .env-face--front {
+      background-position: left center;
+    }
+    .env-flap--left .env-face--front::after {
+      background: linear-gradient(90deg, rgba(24, 3, 7, 0.24) 0%, transparent 22%, rgba(255, 224, 228, 0.08) 97%, rgba(18, 2, 5, 0.28) 100%);
+    }
+    .env-flap--left .env-face--back {
+      transform: rotateY(180deg);
+    }
+
+    .env-flap--right {
+      top: 0;
+      right: 0;
+      width: 50.6%;
+      height: 100%;
+      z-index: 2;
+      transform-origin: right center;
+      transition-delay: 0.56s, 4.2s;
+    }
+    .env-flap--right .env-face {
+      clip-path: polygon(100% 0, 100% 100%, 0 50%);
+    }
+    .env-flap--right .env-face--front {
+      background-position: right center;
+    }
+    .env-flap--right .env-face--front::after {
+      background: linear-gradient(-90deg, rgba(24, 3, 7, 0.24) 0%, transparent 22%, rgba(255, 224, 228, 0.08) 97%, rgba(18, 2, 5, 0.28) 100%);
+    }
+    .env-flap--right .env-face--back {
+      transform: rotateY(180deg);
+    }
+
+    /* --- BOTTOM FLAP --- */
+    .env-flap--bottom {
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50.6%;
+      z-index: 3;
+      transform-origin: bottom center;
+      transition-delay: 0.28s, 4.1s;
+    }
+    .env-flap--bottom .env-face {
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+    }
+    .env-flap--bottom .env-face--front {
+      background-position: center bottom;
+    }
+    .env-flap--bottom .env-face--front::after {
+      background: linear-gradient(0deg, rgba(24, 3, 7, 0.28) 0%, transparent 28%, rgba(255, 224, 228, 0.10) 97%, rgba(18, 2, 5, 0.24) 100%);
+    }
+    .env-flap--bottom .env-face--back {
+      transform: rotateX(180deg);
+    }
+
+    /* --- TOP FLAP (outermost closed flap) --- */
+    .env-flap--top {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50.6%;
+      z-index: 4;
+      transform-origin: top center;
+      transition-delay: 0s, 4.0s;
+    }
+    .env-flap--top .env-face {
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .env-flap--top .env-face--front {
+      background-position: center top;
+    }
+    .env-flap--top .env-face--front::after {
+      background: linear-gradient(180deg, rgba(24, 3, 7, 0.20) 0%, transparent 28%, rgba(255, 224, 228, 0.12) 97%, rgba(18, 2, 5, 0.30) 100%);
+    }
+    .env-flap--top .env-face--back {
+      transform: rotateX(180deg);
+    }
+
+    /* Open Transforms: slow grand 3D fold revealing ivory backsides, fading softly as they clear frame */
+    .envelope-stage.is-opening .env-flap--top {
+      transform: rotateX(168deg);
+      opacity: 0;
+    }
+    .envelope-stage.is-opening .env-flap--bottom {
+      transform: rotateX(-168deg);
+      opacity: 0;
+    }
+    .envelope-stage.is-opening .env-flap--left {
+      transform: rotateY(-168deg);
+      opacity: 0;
+    }
+    .envelope-stage.is-opening .env-flap--right {
+      transform: rotateY(168deg);
+      opacity: 0;
+    }
+
+    /* Center M & S White Seal on Closed Burgundy Envelope (no animation) */
+    .envelope-prompt {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      color: rgba(246, 236, 226, 0.96);
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    html.fonts-ready .envelope-prompt {
+      opacity: 1;
+    }
+
+    html.fonts-ready .envelope-stage.is-opening .envelope-prompt {
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    .envelope-seal {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid rgba(184, 150, 90, 0.45);
+      box-shadow: 0 6px 18px rgba(18, 2, 5, 0.28);
+    }
+
+    .envelope-seal::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px solid rgba(184, 150, 90, 0.78);
+      pointer-events: none;
+    }
+
+    .envelope-prompt-monogram {
+      font-family: var(--font-script);
+      font-size: 0.96rem;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--burgundy);
+      white-space: nowrap;
+      transform: translateY(1px);
+    }
+
+    .envelope-prompt-text {
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      color: rgba(246, 236, 226, 0.9);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
+      border-top: 1px solid rgba(213, 186, 134, 0.38);
+      border-bottom: 1px solid rgba(213, 186, 134, 0.38);
+    }
+
+    .envelope-stage.is-opening .envelope-prompt {
+      opacity: 0;
+    }
+
+    /* Floating Background Music Control Button */
+    .music-toggle-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(184, 150, 90, 0.72);
+      background: rgba(90, 18, 32, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(45, 10, 18, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease, background-color 0.2s ease;
+    }
+
+    .music-toggle-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .music-toggle-btn:hover,
+    .music-toggle-btn:focus-visible {
+      background: var(--burgundy-deep);
+      outline: none;
+    }
+
+    .music-toggle-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .music-toggle-btn.is-playing::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(184, 150, 90, 0.45);
+      animation: pulseRing 2.4s ease-out infinite;
+    }
+
+    /* ============================================================
+       3D FLAPPING BUTTERFLY (SLOW GLIDE + CALM PERCH BREATHING)
+    ============================================================ */
+    .butterfly {
+      --bf-size: 74px;
+      --flap-dur: 0.34s;
+      --flap-amp: 58deg;
+      position: fixed;
+      width: var(--bf-size);
+      height: calc(var(--bf-size) * 0.783);
+      left: 0;
+      top: 0;
+      z-index: 120;
+      pointer-events: none;
+      perspective: 420px;
+      transform-style: preserve-3d;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .butterfly.is-visible {
+      opacity: 1;
+    }
+
+    .butterfly.is-perched {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 15;
+      --bf-size: 62px;
+      --flap-dur: 3.2s;
+      --flap-amp: 26deg;
+      transform: translate(-22%, -54%) rotate(-18deg);
+      opacity: 1;
+    }
+
+    .bf-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 8px 10px rgba(45, 16, 22, 0.22));
+    }
+
+    .butterfly.is-perched .bf-inner {
+      filter: drop-shadow(2px 6px 6px rgba(45, 16, 22, 0.20));
+    }
+
+    .bf-wing {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      backface-visibility: visible;
+      will-change: transform;
+    }
+
+    .bf-wing--left {
+      left: 0;
+      transform-origin: right center;
+      animation: flapLeft var(--flap-dur) ease-in-out infinite alternate;
+    }
+
+    .bf-wing--right {
+      right: 0;
+      transform-origin: left center;
+      animation: flapRight var(--flap-dur) ease-in-out infinite alternate;
+    }
+
+    .bf-wing img,
+    .bf-body img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .bf-body {
+      position: absolute;
+      inset: 0;
+      transform: translateZ(2px);
+      pointer-events: none;
+    }
+
+    @keyframes flapLeft {
+      0% { transform: rotateY(4deg); }
+      100% { transform: rotateY(var(--flap-amp)); }
+    }
+
+    @keyframes flapRight {
+      0% { transform: rotateY(-4deg); }
+      100% { transform: rotateY(calc(-1 * var(--flap-amp))); }
+    }
+
+    /* ============================================================
+       HERO SECTION (SAVE THE DATE + COUPLE PORTRAIT)
+       Staggered reveal synchronized WITH the butterfly's upward flight
+    ============================================================ */
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(32px, 5.5dvh, 52px) 22px 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        min-height: min(calc(100dvh - 56px), 860px);
+      }
+    }
+
+    .std-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      margin-top: clamp(4px, 1.8dvh, 14px);
+    }
+
+    .hairline-rule {
+      width: 118px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(90, 18, 32, 0.55) 25%, rgba(184, 150, 90, 0.85) 50%, rgba(90, 18, 32, 0.55) 75%, transparent 100%);
+      opacity: 0;
+      transform: scaleX(0.35);
+      transition: opacity 1.8s ease, transform 2.0s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hairline-rule--top {
+      transition-delay: 1.5s;
+    }
+
+    .hairline-rule--bottom {
+      transition-delay: 4.6s;
+    }
+
+    body.envelope-opened .hairline-rule {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .std-words {
+      position: relative;
+      padding: 16px 26px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .std-save,
+    .std-date {
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: clamp(3.95rem, 16vw, 5.1rem);
+      line-height: 0.86;
+      color: var(--burgundy);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+      letter-spacing: 0.01em;
+    }
+
+    /* Slow calligraphic handwriting/type transition WHILE butterfly flies upward */
+    .std-save {
+      opacity: 0;
+      filter: blur(5px);
+      clip-path: inset(-18% 100% -18% -14%);
+      transform: translateX(-8px) translateY(8px);
+      transition:
+        clip-path 2.3s cubic-bezier(0.22, 0.78, 0.26, 1) 1.8s,
+        opacity 1.6s ease 1.8s,
+        filter 1.8s ease 1.8s,
+        transform 2.0s cubic-bezier(0.22, 1, 0.36, 1) 1.8s;
+    }
+
+    body.envelope-opened .std-save {
+      opacity: 1;
+      filter: blur(0);
+      clip-path: inset(-18% -14% -18% -14%);
+      transform: translateX(-8px) translateY(0);
+    }
+
+    .std-the-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+      padding-right: 12px;
+      margin: -6px 0 -10px;
+    }
+
+    .std-the {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(1.2rem, 4.4vw, 1.5rem);
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      display: inline-flex;
+    }
+
+    .std-the .hero-char {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(4px);
+      transform: translateY(6px);
+      transition: opacity 1.05s ease, filter 1.05s ease, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .std-the .hero-char:nth-child(1) { transition-delay: 3.1s; }
+    .std-the .hero-char:nth-child(2) { transition-delay: 3.35s; }
+    .std-the .hero-char:nth-child(3) { transition-delay: 3.6s; }
+
+    body.envelope-opened .std-the .hero-char {
+      opacity: 0.86;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    .std-date-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-start;
+    }
+
+    .std-date {
+      opacity: 0;
+      filter: blur(5px);
+      clip-path: inset(-18% 100% -18% -14%);
+      transform: translateY(8px);
+      transition:
+        clip-path 2.3s cubic-bezier(0.22, 0.78, 0.26, 1) 3.7s,
+        opacity 1.6s ease 3.7s,
+        filter 1.8s ease 3.7s,
+        transform 2.0s cubic-bezier(0.22, 1, 0.36, 1) 3.7s;
+    }
+
+    body.envelope-opened .std-date {
+      opacity: 1;
+      filter: blur(0);
+      clip-path: inset(-18% -14% -18% -14%);
+      transform: translateY(0);
+    }
+
+    .butterfly-perch {
+      position: relative;
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      margin-left: 2px;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Couple portrait cutout with slow cinematic fade-in */
+    .hero-portrait-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      width: 100%;
+      margin: 6px auto 2px;
+    }
+
+    .hero-portrait {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: min(80%, 315px);
+      max-height: clamp(230px, 41dvh, 365px);
+      height: auto;
+      object-fit: contain;
+      -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      filter: blur(5px) drop-shadow(0 10px 20px rgba(45, 22, 26, 0.12));
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      transition:
+        opacity 2.4s ease 3.8s,
+        filter 2.4s ease 3.8s,
+        transform 2.5s cubic-bezier(0.22, 1, 0.36, 1) 3.8s;
+    }
+
+    body.envelope-opened .hero-portrait {
+      opacity: 1;
+      filter: blur(0) drop-shadow(0 10px 20px rgba(45, 22, 26, 0.12));
+      transform: translateY(0) scale(1);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-decoration: none;
+      color: var(--taupe);
+      font-family: var(--font-serif);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      opacity: 0;
+      transition: color 0.25s ease, opacity 1.5s ease 5.4s;
+    }
+
+    body.envelope-opened .scroll-cue {
+      opacity: 1;
+    }
+
+    .scroll-cue:hover {
+      color: var(--burgundy);
+    }
+
+    .scroll-cue-arrow {
+      font-size: 0.92rem;
+      color: var(--gold);
+      animation: cueBob 2.2s ease-in-out infinite;
+    }
+
+    @keyframes cueBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* ============================================================
+       SHARED EDITORIAL SECTION STYLING
+    ============================================================ */
+    .inv-section {
+      padding: 48px 22px;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 30px;
+      width: 180px;
+    }
+
+    .section-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184, 150, 90, 0.75), transparent);
+    }
+
+    .section-divider svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin: 0 0 8px;
+    }
+
+    .reveal {
+      opacity: 0;
+      filter: blur(4px);
+      transform: translateY(16px);
+      transition:
+        opacity 1.35s ease,
+        filter 1.35s ease,
+        transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    /* Smooth slow type transition for section headings & editorial lines */
+    .type-line .t-char {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(3px);
+      transform: translateY(5px);
+      transition:
+        opacity 0.75s ease,
+        filter 0.75s ease,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .type-line.in-view .t-char {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    .script-write {
+      opacity: 0;
+      filter: blur(4px);
+    }
+
+    .script-write.in-view {
+      animation: scriptReveal 2.0s cubic-bezier(0.22, 0.78, 0.26, 1) 0.1s forwards;
+    }
+
+    @keyframes scriptReveal {
+      0% {
+        opacity: 0;
+        filter: blur(5px);
+        clip-path: inset(-15% 100% -15% -8%);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        clip-path: inset(-15% -8% -15% -8%);
+      }
+    }
+
+    /* ============================================================
+       SECTION 2: MONOGRAM (1-LINE), NAMES (1-LINE), ORNATE DETAILS
+    ============================================================ */
+    #details.inv-section {
+      padding-top: 24px;
+      padding-bottom: 34px;
+    }
+
+    #details .section-divider {
+      margin: 0 auto 14px;
+    }
+
+    .monogram-crest {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(184, 150, 90, 0.58);
+      outline: 1px solid rgba(90, 18, 32, 0.18);
+      outline-offset: 4px;
+      background: rgba(255, 252, 248, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(90, 18, 32, 0.06);
+    }
+
+    .monogram-text {
+      font-family: var(--font-script);
+      font-size: 1.6rem;
+      color: var(--burgundy);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      white-space: nowrap;
+      transform: translateY(2px);
+    }
+
+    /* Single-line side-by-side Mohamed & Salma */
+    .couple-lockup {
+      position: relative;
+      margin: 6px auto 2px;
+      padding: 2px 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      gap: 0.24em;
+    }
+
+    .couple-name {
+      font-family: var(--font-script);
+      font-size: clamp(2.1rem, 8.6vw, 2.95rem);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--burgundy);
+      margin: 0;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .couple-amp {
+      font-family: var(--font-script);
+      font-size: clamp(1.75rem, 6.8vw, 2.35rem);
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+      margin: 0 0.04em;
+    }
+
+    /* Ornate, smaller delicate details side-by-side directly under names (NO box!) */
+    .ornate-details {
+      position: relative;
+      max-width: 400px;
+      margin: 0 auto 12px;
+      padding: 2px 4px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ornate-flourish {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 148px;
+      margin-bottom: 1px;
+    }
+
+    .ornate-flourish span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184, 150, 90, 0.75), transparent);
+    }
+
+    .ornate-flourish svg {
+      width: 11px;
+      height: 11px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .detail-inline-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      column-gap: 12px;
+      row-gap: 5px;
+    }
+
+    .detail-sep {
+      color: var(--gold);
+      font-size: 0.85rem;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    .detail-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .detail-row--time {
+      font-style: italic;
+      color: var(--burgundy-soft);
+      font-size: 0.9rem;
+    }
+
+    .detail-row--venue {
+      font-size: 0.88rem;
+      color: var(--taupe);
+      letter-spacing: 0.02em;
+    }
+
+    .detail-icon {
+      width: 13px;
+      height: 13px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .ornate-flourish--bottom {
+      margin-top: 4px;
+      margin-bottom: 0;
+      width: 112px;
+      opacity: 0.8;
+    }
+
+    /* Arched Editorial Video Frame (zoomed-out framing with pure white padding) */
+    .video-placeholder {
+      position: relative;
+      width: 100%;
+      max-width: 325px;
+      aspect-ratio: 838 / 1140;
+      margin: 0 auto;
+      border-radius: 120px 120px 16px 16px;
+      padding: 10px;
+      border: 1px solid rgba(184, 150, 90, 0.7);
+      background: rgba(255, 252, 248, 0.65);
+      box-shadow: 0 18px 42px rgba(90, 18, 32, 0.11);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .video-placeholder:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 46px rgba(90, 18, 32, 0.15);
+    }
+
+    .video-placeholder-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 112px 112px 12px 12px;
+      border: 1px solid rgba(90, 18, 32, 0.18);
+      background: #ffffff;
+      padding: 26px 20px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .couple-video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      border-radius: 0;
+      background: #ffffff;
+    }
+
+    .video-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 22px;
+      background: linear-gradient(
+        to top,
+        rgba(56, 11, 20, 0.42) 0%,
+        rgba(56, 11, 20, 0.1) 36%,
+        rgba(56, 11, 20, 0) 65%
+      );
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .video-placeholder.is-playing .video-play-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .video-play-btn {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(90, 18, 32, 0.92);
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      box-shadow: 0 10px 24px rgba(42, 7, 14, 0.36);
+      transition: transform 0.22s ease, background-color 0.22s ease;
+    }
+
+    .video-play-overlay:hover .video-play-btn,
+    .video-play-overlay:focus-visible .video-play-btn {
+      transform: scale(1.06);
+      background: var(--burgundy-soft);
+    }
+
+    .video-play-btn::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 250, 244, 0.55);
+      animation: pulseRing 2.6s ease-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      75%, 100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    .video-play-btn svg {
+      width: 20px;
+      height: 20px;
+      margin-left: 3px;
+    }
+
+    .video-overlay-label {
+      font-family: var(--font-serif);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #fffaf4;
+      text-shadow: 0 1px 6px rgba(34, 6, 12, 0.65);
+      margin: 0;
+    }
+
+    /* ============================================================
+       SECTION 3: REAL LEAFLET MAP + CONVERGING CARS + HEART
+    ============================================================ */
+    .venue-script {
+      font-family: var(--font-script);
+      font-size: 2.75rem;
+      color: var(--burgundy);
+      margin: 0 0 6px;
+      line-height: 1.05;
+      word-spacing: 0.1em;
+    }
+
+    .venue-address {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      color: var(--ink);
+      margin: 0 0 24px;
+    }
+
+    .map-card {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(184, 150, 90, 0.65);
+      box-shadow: 0 18px 40px rgba(45, 22, 26, 0.13);
+      background: #EFEAE1;
+      margin-bottom: 22px;
+    }
+
+    #venue-map {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: #EFEAE1;
+    }
+
+    /* Warm ivory editorial tint on Esri street map tiles */
+    .leaflet-tile-pane {
+      filter: sepia(24%) saturate(64%) brightness(102%) contrast(94%);
+    }
+
+    .leaflet-control-attribution {
+      font-size: 9px !important;
+      background: rgba(246, 242, 236, 0.82) !important;
+      color: var(--taupe) !important;
+    }
+
+    /* Custom burgundy venue pin */
+    .aqua-pin {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -100%);
+    }
+
+    .aqua-pin-label {
+      background: var(--burgundy);
+      color: var(--ivory);
+      font-family: var(--font-serif);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(45, 16, 22, 0.32);
+      margin-bottom: 4px;
+    }
+
+    .aqua-pin-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(45, 16, 22, 0.45);
+    }
+
+    /* Car Convergence Overlay (pointer-events: none so map stays interactive) */
+    .car-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 450;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.4s ease;
+    }
+
+    .car-overlay.is-hidden {
+      opacity: 0;
+    }
+
+    /* Route curves meet right at the car track center (y = 208 in 320px height -> bottom 35%) */
+    .route-arcs {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+
+    .car-overlay.is-driving .route-arcs {
+      opacity: 0.85;
+    }
+
+    .route-path {
+      fill: none;
+      stroke: var(--burgundy);
+      stroke-width: 2.2;
+      stroke-dasharray: 5 6;
+      stroke-linecap: round;
+      opacity: 0.55;
+    }
+
+    /* Cars meet nose-to-nose cleanly below the Aqua House pin dot (bottom: 34%, map panned slightly south) */
+    .car-unit {
+      position: absolute;
+      bottom: 34%;
+      height: 36px;
+      display: flex;
+      align-items: flex-end;
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+
+    .car-unit img {
+      display: block;
+      height: 100%;
+      width: auto;
+      filter: drop-shadow(0 5px 7px rgba(32, 12, 16, 0.35));
+    }
+
+    .car-unit--groom {
+      right: calc(50% + 4px);
+      transform: translateX(-250px);
+    }
+
+    .car-unit--bride {
+      left: calc(50% + 4px);
+      transform: translateX(250px);
+    }
+
+    .car-overlay.is-driving .car-unit--groom {
+      opacity: 1;
+      animation: driveGroom 2.2s cubic-bezier(0.22, 0.88, 0.34, 1) forwards;
+    }
+
+    .car-overlay.is-driving .car-unit--bride {
+      opacity: 1;
+      animation: driveBride 2.2s cubic-bezier(0.22, 0.88, 0.34, 1) forwards;
+    }
+
+    @keyframes driveGroom {
+      0%   { transform: translateX(-250px) translateY(8px); }
+      82%  { transform: translateX(2px) translateY(0px) rotate(1.6deg); }
+      92%  { transform: translateX(-2px) translateY(0px) rotate(-0.8deg); }
+      100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+    }
+
+    @keyframes driveBride {
+      0%   { transform: translateX(250px) translateY(8px); }
+      82%  { transform: translateX(-2px) translateY(0px) rotate(-1.6deg); }
+      92%  { transform: translateX(2px) translateY(0px) rotate(0.8deg); }
+      100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+    }
+
+    /* Kissing Heart burst between the two hoods — arcs gently below Aqua House label */
+    .kiss-hearts {
+      position: absolute;
+      left: 50%;
+      bottom: calc(34% + 22px);
+      transform: translateX(-50%);
+      width: 72px;
+      height: 64px;
+      pointer-events: none;
+    }
+
+    .kiss-heart {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+    }
+
+    .kiss-heart--main {
+      width: 24px;
+      height: 24px;
+      color: var(--crimson);
+      filter: drop-shadow(0 3px 8px rgba(165, 28, 48, 0.45));
+    }
+
+    .kiss-heart--mini1 {
+      width: 13px;
+      height: 13px;
+      color: var(--burgundy);
+      margin-left: -12px;
+    }
+
+    .kiss-heart--mini2 {
+      width: 11px;
+      height: 11px;
+      color: var(--gold);
+      margin-left: 14px;
+    }
+
+    .car-overlay.has-met .kiss-heart--main {
+      animation: kissMain 2.5s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    }
+
+    .car-overlay.has-met .kiss-heart--mini1 {
+      animation: kissFloatLeft 2.1s ease-out 0.14s forwards;
+    }
+
+    .car-overlay.has-met .kiss-heart--mini2 {
+      animation: kissFloatRight 2.1s ease-out 0.24s forwards;
+    }
+
+    @keyframes kissMain {
+      0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.2); }
+      20%  { opacity: 1; transform: translate(-50%, -6px) scale(1.22); }
+      34%  { opacity: 1; transform: translate(-50%, -9px) scale(1); }
+      75%  { opacity: 1; transform: translate(-50%, -22px) scale(1.05); }
+      100% { opacity: 0; transform: translate(-50%, -36px) scale(0.85); }
+    }
+
+    @keyframes kissFloatLeft {
+      0%   { opacity: 0; transform: translate(-50%, 0) scale(0.2) rotate(-12deg); }
+      25%  { opacity: 0.95; transform: translate(-75%, -14px) scale(1) rotate(-18deg); }
+      100% { opacity: 0; transform: translate(-115%, -42px) scale(0.7) rotate(-25deg); }
+    }
+
+    @keyframes kissFloatRight {
+      0%   { opacity: 0; transform: translate(-50%, 0) scale(0.2) rotate(12deg); }
+      25%  { opacity: 0.95; transform: translate(-25%, -16px) scale(1) rotate(16deg); }
+      100% { opacity: 0; transform: translate(18%, -44px) scale(0.7) rotate(22deg); }
+    }
+
+    /* Map Replay pill */
+    .map-replay-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(90, 18, 32, 0.24);
+      background: rgba(246, 242, 236, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--burgundy);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(45, 22, 26, 0.14);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .map-replay-btn:hover,
+    .map-replay-btn:focus-visible {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .map-replay-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Google Maps CTA Pill */
+    .maps-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+      color: var(--ivory);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(213, 186, 134, 0.45);
+      box-shadow: 0 10px 24px rgba(90, 18, 32, 0.24);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .maps-cta:hover,
+    .maps-cta:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(90, 18, 32, 0.32);
+      background: linear-gradient(135deg, var(--burgundy-soft) 0%, var(--burgundy) 100%);
+      outline: none;
+    }
+
+    .maps-cta:active {
+      transform: translateY(0);
+    }
+
+    .maps-cta svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold-light);
+    }
+
+    /* ============================================================
+       SECTION 4: DECEMBER 2026 CALENDAR + ANIMATED HEART ON 20
+    ============================================================ */
+    .calendar-section {
+      padding-bottom: 36px;
+    }
+
+    .cal-title-script {
+      font-family: var(--font-script);
+      font-size: 2.85rem;
+      color: var(--burgundy);
+      margin: 0 0 4px;
+      line-height: 1.04;
+      word-spacing: 0.14em;
+    }
+
+    .cal-month {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin: 0 0 26px;
+    }
+
+    .calendar-frame {
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 24px 18px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(184, 150, 90, 0.55);
+      background: rgba(255, 252, 248, 0.74);
+      box-shadow: 0 14px 34px rgba(45, 22, 26, 0.07);
+    }
+
+    .cal-weekdays,
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px 2px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .cal-weekdays {
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(184, 150, 90, 0.35);
+    }
+
+    .cal-weekdays span {
+      font-family: var(--font-serif);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--taupe);
+    }
+
+    .cal-day {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color 0.5s ease;
+    }
+
+    .cal-day--passed {
+      color: rgba(110, 101, 96, 0.5);
+    }
+
+    .cal-cross-svg {
+      position: absolute;
+      inset: 5px;
+      width: calc(100% - 10px);
+      height: calc(100% - 10px);
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .cal-cross-line {
+      fill: none;
+      stroke: rgba(132, 24, 44, 0.72);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-dasharray: 44;
+      stroke-dashoffset: 44;
+    }
+
+    .calendar-frame.in-view .cal-cross-line {
+      animation: drawCross 0.75s cubic-bezier(0.25, 0.8, 0.35, 1) var(--cross-delay, 0.15s) forwards;
+    }
+
+    @keyframes drawCross {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .cal-day--wedding {
+      font-weight: 600;
+      color: var(--burgundy);
+      z-index: 1;
+    }
+
+    .cal-day--wedding span {
+      position: relative;
+      z-index: 2;
+      transform: translateY(-1px);
+    }
+
+    .cal-heart-svg {
+      position: absolute;
+      inset: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      z-index: 1;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .cal-heart-fill {
+      fill: rgba(165, 28, 48, 0.08);
+      opacity: 0;
+      transition: opacity 0.6s ease 0.85s;
+    }
+
+    .cal-heart-stroke {
+      fill: none;
+      stroke: var(--crimson);
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+    }
+
+    .calendar-frame.in-view .cal-heart-stroke {
+      animation:
+        drawHeart 1.2s cubic-bezier(0.35, 0.85, 0.35, 1) 0.2s forwards,
+        beatHeart 2.4s ease-in-out 1.5s infinite;
+      transform-origin: center;
+    }
+
+    .calendar-frame.in-view .cal-heart-fill {
+      opacity: 1;
+      animation: beatHeart 2.4s ease-in-out 1.5s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes drawHeart {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes beatHeart {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.09); }
+      28% { transform: scale(0.99); }
+      42% { transform: scale(1.06); }
+      60% { transform: scale(1); }
+    }
+
+    /* ============================================================
+       MINIMALIST CLOSING FOOTER (NO ORPHAN PM)
+    ============================================================ */
+    .inv-footer {
+      padding: 16px 20px 44px;
+      text-align: center;
+    }
+
+    .footer-line {
+      width: 84px;
+      height: 1px;
+      margin: 0 auto 18px;
+      background: linear-gradient(90deg, transparent, rgba(184, 150, 90, 0.7), transparent);
+    }
+
+    .footer-summary {
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    .footer-summary strong {
+      color: var(--burgundy);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .footer-time {
+      white-space: nowrap;
+    }
+
+    /* Respect reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Phase 0 & 1: Blind-Embossed Burgundy 4-Flap Envelope Intro -->
+  <div class="envelope-stage" id="envelope-stage" role="button" tabindex="0" aria-label="Tap to open wedding invitation">
+    <div class="envelope-backdrop"></div>
+
+    <!-- Left & Right flaps -->
+    <div class="env-flap env-flap--left">
+      <div class="env-face env-face--front"></div>
+      <div class="env-face env-face--back"></div>
+    </div>
+    <div class="env-flap env-flap--right">
+      <div class="env-face env-face--front"></div>
+      <div class="env-face env-face--back"></div>
+    </div>
+
+    <!-- Bottom & Top flaps -->
+    <div class="env-flap env-flap--bottom">
+      <div class="env-face env-face--front"></div>
+      <div class="env-face env-face--back"></div>
+    </div>
+    <div class="env-flap env-flap--top">
+      <div class="env-face env-face--front"></div>
+      <div class="env-face env-face--back"></div>
+    </div>
+
+    <div class="envelope-prompt">
+      <div class="envelope-seal">
+        <span class="envelope-prompt-monogram">M &amp; S</span>
+      </div>
+      <span class="envelope-prompt-text">Tap to Open</span>
+    </div>
+  </div>
+
+  <!-- Background Music: local song file looping seamlessly upon tapping M & S -->
+  <audio id="bg-music" src="./assets/bg-music.mp4" preload="auto" loop></audio>
+
+  <button type="button" class="music-toggle-btn" id="music-toggle-btn" aria-label="Toggle background music" title="Music">
+    <svg id="music-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </svg>
+  </button>
+
+  <!-- Animated 3D Flapping Butterfly (emerges from envelope center, perches beside Date) -->
+  <div class="butterfly" id="butterfly" aria-hidden="true">
+    <div class="bf-inner">
+      <div class="bf-wing bf-wing--left">
+        <img src="./assets/butterfly-left.png" alt="" />
+      </div>
+      <div class="bf-wing bf-wing--right">
+        <img src="./assets/butterfly-right.png" alt="" />
+      </div>
+      <div class="bf-body">
+        <img src="./assets/butterfly-body.png" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Invitation Folio -->
+  <div class="folio" id="folio">
+    <main>
+      <!-- HERO: Save The Date + Couple Portrait -->
+      <section class="hero" id="hero" aria-label="Save the Date">
+        <!-- Scoped Replay Intro Button inside Hero top-right -->
+        <button type="button" class="replay-intro-btn" id="replay-intro-btn" aria-label="Replay envelope opening animation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Replay</span>
+        </button>
+
+        <div class="std-lockup">
+          <div class="hairline-rule hairline-rule--top" aria-hidden="true"></div>
+          <div class="std-words">
+            <span class="std-save">Save</span>
+            <div class="std-the-row">
+              <span class="std-the" aria-label="The"><span class="hero-char">T</span><span class="hero-char">h</span><span class="hero-char">e</span></span>
+            </div>
+            <div class="std-date-wrap">
+              <span class="std-date">Date</span>
+              <span class="butterfly-perch" id="butterfly-perch" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="hairline-rule hairline-rule--bottom" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-portrait-wrap">
+          <img
+            src="./assets/bride-groom.png"
+            alt="Mohamed and Salma holding a bouquet of red roses"
+            class="hero-portrait"
+            width="1086"
+            height="1448"
+          />
+        </div>
+
+        <a href="#details" class="scroll-cue" aria-label="Scroll for wedding details">
+          <span>Scroll for details</span>
+          <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+        </a>
+      </section>
+
+      <!-- SECTION 2: MONOGRAM (1-LINE), COUPLE NAMES (1-LINE), ORNATE DETAILS & VIDEO PLACEHOLDER -->
+      <section class="inv-section" id="details" aria-label="Wedding Details">
+        <div class="section-divider reveal" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
+          </svg>
+          <span></span>
+        </div>
+
+        <p class="eyebrow reveal type-line">Together With Our Families</p>
+        <p class="eyebrow reveal type-line" style="color: var(--burgundy); margin-bottom: 0;">We're Getting Married</p>
+
+        <h1 class="couple-lockup script-write">
+          <span class="couple-name">Mohamed</span>
+          <span class="couple-amp">&amp;</span>
+          <span class="couple-name">Salma</span>
+        </h1>
+
+        <!-- Ornate, delicate wedding details side-by-side directly under names (no rectangular box) -->
+        <div class="ornate-details reveal" aria-label="Wedding celebration date, time and venue">
+          <div class="ornate-flourish" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" />
+            </svg>
+            <span></span>
+          </div>
+
+          <div class="detail-inline-group">
+            <div class="detail-row">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Sunday, December 20, 2026</span>
+            </div>
+
+            <span class="detail-sep" aria-hidden="true">&middot;</span>
+
+            <div class="detail-row detail-row--time">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15.5 14" />
+              </svg>
+              <span>3:00 PM</span>
+            </div>
+
+            <div class="detail-row detail-row--venue">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Aqua House, Nile Corniche, Maadi</span>
+            </div>
+          </div>
+
+          <div class="ornate-flourish ornate-flourish--bottom" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span></span>
+          </div>
+        </div>
+
+        <!-- Arched Couple Video Frame -->
+        <div class="video-placeholder reveal" id="video-placeholder">
+          <div class="video-placeholder-inner">
+            <video
+              id="couple-video"
+              class="couple-video"
+              src="./assets/couple-video.mp4"
+              poster="./assets/video-poster.jpg"
+              muted
+              playsinline
+              preload="auto"
+              loop
+            ></video>
+            <button
+              type="button"
+              class="video-play-overlay"
+              id="video-play-overlay"
+              aria-label="Play Mohamed and Salma video"
+            >
+              <span class="video-play-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="7 4 20 12 7 20 7 4" />
+                </svg>
+              </span>
+              <span class="video-overlay-label">Watch Our Story</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: INTERACTIVE MAP + TWO CONVERGING CARS + KISSING HEART -->
+      <section class="inv-section" id="venue" aria-label="Wedding Venue Map">
+        <div class="section-divider reveal" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span></span>
+        </div>
+
+        <p class="eyebrow reveal type-line">The Venue</p>
+        <h2 class="venue-script script-write">Join Us Here</h2>
+        <p class="venue-address reveal type-line">Aqua House, Nile Corniche, Maadi</p>
+
+        <div class="map-card reveal" id="map-card">
+          <div id="venue-map" aria-label="Interactive map centered on Aqua House, Nile Corniche, Maadi"></div>
+
+          <button type="button" class="map-replay-btn" id="map-replay-btn" aria-label="Replay cars meeting animation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Replay</span>
+          </button>
+
+          <!-- Pointer-events-none animation overlay -->
+          <div class="car-overlay" id="car-overlay" aria-hidden="true">
+            <svg class="route-arcs" viewBox="0 0 400 320" preserveAspectRatio="none">
+              <path class="route-path" d="M 0,224 Q 100,214 192,206" />
+              <path class="route-path" d="M 400,224 Q 300,214 208,206" />
+            </svg>
+
+            <div class="car-unit car-unit--groom">
+              <img src="./assets/car-groom.png" alt="" />
+            </div>
+
+            <div class="car-unit car-unit--bride">
+              <img src="./assets/car-bride.png" alt="" />
+            </div>
+
+            <div class="kiss-hearts">
+              <svg class="kiss-heart kiss-heart--main" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <svg class="kiss-heart kiss-heart--mini1" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <svg class="kiss-heart kiss-heart--mini2" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <a
+          href="https://www.google.com/maps?q=29.940101623535156,31.274349212646484&z=17&hl=en"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="maps-cta reveal"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Open in Google Maps</span>
+        </a>
+      </section>
+
+      <!-- SECTION 4: SAVE THE DATE CALENDAR (DECEMBER 2026) -->
+      <section class="inv-section calendar-section" id="calendar" aria-label="Save the Date Calendar">
+        <div class="section-divider reveal" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
+          </svg>
+          <span></span>
+        </div>
+
+        <h2 class="cal-title-script script-write">Save the Date</h2>
+        <p class="cal-month reveal type-line">December 2026</p>
+
+        <div class="calendar-frame reveal" id="calendar-frame" role="region" aria-label="December 2026 Calendar">
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+          </div>
+          <div class="cal-days">
+            <!-- Dec 1, 2026 is Tuesday: 2 empty Sunday & Monday slots -->
+            <span class="cal-day" aria-hidden="true"></span>
+            <span class="cal-day" aria-hidden="true"></span>
+            <span class="cal-day">1</span>
+            <span class="cal-day">2</span>
+            <span class="cal-day">3</span>
+            <span class="cal-day">4</span>
+            <span class="cal-day">5</span>
+
+            <span class="cal-day">6</span>
+            <span class="cal-day">7</span>
+            <span class="cal-day">8</span>
+            <span class="cal-day">9</span>
+            <span class="cal-day">10</span>
+            <span class="cal-day">11</span>
+            <span class="cal-day">12</span>
+
+            <span class="cal-day">13</span>
+            <span class="cal-day">14</span>
+            <span class="cal-day">15</span>
+            <span class="cal-day">16</span>
+            <span class="cal-day">17</span>
+            <span class="cal-day">18</span>
+            <span class="cal-day">19</span>
+
+            <span class="cal-day cal-day--wedding" aria-label="Sunday, December 20, 2026 — Our Wedding Day">
+              <span>20</span>
+              <svg class="cal-heart-svg" viewBox="0 0 46 46" aria-hidden="true">
+                <path
+                  class="cal-heart-fill"
+                  d="M23 40.5 C 14 33.5, 4.5 25.5, 4.5 16.2 C 4.5 10.2, 9.2 6, 14.8 6 C 18.4 6, 21.3 7.8, 23 10.7 C 24.7 7.8, 27.6 6, 31.2 6 C 36.8 6, 41.5 10.2, 41.5 16.2 C 41.5 25.5, 32 33.5, 23 40.5 Z"
+                />
+                <path
+                  class="cal-heart-stroke"
+                  d="M23 10.7 C 24.7 7.8, 27.6 6, 31.2 6 C 36.8 6, 41.5 10.2, 41.5 16.2 C 41.5 25.5, 32 33.5, 23 40.5 C 14 33.5, 4.5 25.5, 4.5 16.2 C 4.5 10.2, 9.2 6, 14.8 6 C 18.4 6, 21.3 7.8, 23 10.7 Z"
+                />
+              </svg>
+            </span>
+            <span class="cal-day">21</span>
+            <span class="cal-day">22</span>
+            <span class="cal-day">23</span>
+            <span class="cal-day">24</span>
+            <span class="cal-day">25</span>
+            <span class="cal-day">26</span>
+
+            <span class="cal-day">27</span>
+            <span class="cal-day">28</span>
+            <span class="cal-day">29</span>
+            <span class="cal-day">30</span>
+            <span class="cal-day">31</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="inv-footer">
+      <div class="footer-line" aria-hidden="true"></div>
+      <p class="footer-summary">
+        <strong>Mohamed &amp; Salma</strong> &middot; December 20, 2026 &middot; <span class="footer-time">3:00 PM</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const VENUE_COORDS = [29.940101623535156, 31.274349212646484];
+
+      const envelopeStage = document.getElementById('envelope-stage');
+      const replayIntroBtn = document.getElementById('replay-intro-btn');
+      const butterfly = document.getElementById('butterfly');
+      const butterflyPerch = document.getElementById('butterfly-perch');
+      const bgMusic = document.getElementById('bg-music');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const musicToggleIcon = document.getElementById('music-toggle-icon');
+
+      let autoOpenTimer = null;
+      let butterflyLaunchTimer = null;
+      let finishTimer = null;
+      let flightRaf = null;
+      let musicFadeTimer = null;
+      let isMusicPlaying = false;
+      let userMutedMusic = false;
+      let hasOpened = false;
+
+      function updateMusicIcon(playing) {
+        isMusicPlaying = !!playing;
+        if (!musicToggleBtn || !musicToggleIcon) return;
+        musicToggleBtn.classList.toggle('is-playing', isMusicPlaying);
+        if (isMusicPlaying) {
+          musicToggleBtn.setAttribute('aria-label', 'Pause background music');
+          musicToggleIcon.innerHTML =
+            '<path d="M9 18V5l12-2v13" />' +
+            '<circle cx="6" cy="18" r="3" />' +
+            '<circle cx="18" cy="16" r="3" />';
+        } else {
+          musicToggleBtn.setAttribute('aria-label', 'Play background music');
+          musicToggleIcon.innerHTML =
+            '<path d="M9 18V5l12-2v13" />' +
+            '<circle cx="6" cy="18" r="3" />' +
+            '<circle cx="18" cy="16" r="3" />' +
+            '<line x1="3" y1="3" x2="21" y2="21" />';
+        }
+      }
+
+      function startBackgroundMusic() {
+        if (!bgMusic || userMutedMusic) return;
+        clearInterval(musicFadeTimer);
+        if (musicToggleBtn) musicToggleBtn.classList.add('visible');
+        bgMusic.volume = 0.85;
+        const playPromise = bgMusic.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              updateMusicIcon(true);
+            })
+            .catch(() => {
+              updateMusicIcon(false);
+            });
+        }
+      }
+
+      function pauseBackgroundMusic() {
+        clearInterval(musicFadeTimer);
+        if (bgMusic && !bgMusic.paused) {
+          bgMusic.pause();
+        }
+        updateMusicIcon(false);
+      }
+
+      if (bgMusic) {
+        bgMusic.addEventListener('play', () => updateMusicIcon(true));
+        bgMusic.addEventListener('pause', () => updateMusicIcon(false));
+      }
+
+      if (musicToggleBtn) {
+        musicToggleBtn.addEventListener('click', () => {
+          if (isMusicPlaying) {
+            userMutedMusic = true;
+            pauseBackgroundMusic();
+          } else {
+            userMutedMusic = false;
+            startBackgroundMusic();
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------
+         1. SLOW CEREMONIAL ENVELOPE + GENTLE BUTTERFLY FLIGHT
+      ---------------------------------------------------------- */
+      function resetButterflyToCenter() {
+        if (flightRaf) {
+          cancelAnimationFrame(flightRaf);
+          flightRaf = null;
+        }
+        if (butterfly.parentElement !== document.body) {
+          document.body.appendChild(butterfly);
+        }
+        butterfly.classList.remove('is-perched', 'is-visible');
+        butterfly.style.removeProperty('--bf-size');
+        butterfly.style.removeProperty('--flap-dur');
+        butterfly.style.removeProperty('--flap-amp');
+        butterfly.style.left = '0px';
+        butterfly.style.top = '0px';
+        butterfly.style.transform = 'translate(-9999px, -9999px)';
+      }
+
+      function launchButterflyFlight() {
+        resetButterflyToCenter();
+
+        const stageRect = envelopeStage.getBoundingClientRect();
+        const startX = stageRect.left + stageRect.width * 0.5;
+        const startY = stageRect.top + stageRect.height * 0.52;
+
+        const perchRect = butterflyPerch.getBoundingClientRect();
+        const targetX = perchRect.left + perchRect.width * 0.5;
+        const targetY = perchRect.top + perchRect.height * 0.5;
+
+        const bfWidth = 74;
+        const bfHeight = bfWidth * 0.783;
+
+        /* Calm, slow, graceful flight wing speed */
+        butterfly.style.setProperty('--flap-dur', '0.40s');
+        butterfly.style.setProperty('--flap-amp', '58deg');
+        butterfly.classList.add('is-visible');
+
+        const duration = 4400;
+        const t0 = performance.now();
+
+        function easeInOutSine(t) {
+          return -(Math.cos(Math.PI * t) - 1) / 2;
+        }
+
+        function step(now) {
+          const rawT = Math.min(1, (now - t0) / duration);
+          const p = easeInOutSine(rawT);
+
+          /* Gentle upward glide arc toward perched spot beside "Date" */
+          const ctrlX = startX - 44;
+          const ctrlY = (startY + targetY) * 0.5;
+          const u = 1 - p;
+
+          const curX = u * u * startX + 2 * u * p * ctrlX + p * p * targetX;
+          const curY = u * u * startY + 2 * u * p * ctrlY + p * p * targetY;
+
+          const flutterX = Math.sin(rawT * Math.PI * 2.5) * (1 - rawT) * 12;
+          const scale = (0.46 + 0.54 * p) * (1 - 0.16 * rawT);
+          const angle = -6 + Math.sin(rawT * Math.PI * 2) * (1 - rawT) * 10 - 12 * p;
+
+          butterfly.style.transform =
+            `translate3d(${curX - bfWidth / 2 + flutterX}px, ${curY - bfHeight / 2}px, 0) scale(${scale.toFixed(3)}) rotate(${angle.toFixed(1)}deg)`;
+
+          if (rawT < 1) {
+            flightRaf = requestAnimationFrame(step);
+          } else {
+            flightRaf = null;
+            /* Clear inline flap overrides so .is-perched slow breathing (3.2s, 26deg) takes over! */
+            butterfly.style.removeProperty('--flap-dur');
+            butterfly.style.removeProperty('--flap-amp');
+            butterfly.style.transform = '';
+            butterfly.style.left = '';
+            butterfly.style.top = '';
+            butterflyPerch.appendChild(butterfly);
+            butterfly.classList.add('is-perched');
+          }
+        }
+
+        flightRaf = requestAnimationFrame(step);
+      }
+
+      function openEnvelope() {
+        if (hasOpened) return;
+        hasOpened = true;
+        clearTimeout(autoOpenTimer);
+        clearTimeout(butterflyLaunchTimer);
+        clearTimeout(finishTimer);
+
+        /* User tap on the M & S seal unlocks browser audio playback immediately */
+        startBackgroundMusic();
+
+        envelopeStage.classList.add('is-opening');
+        /* Staggered CSS transitions on Save / The / Date + portrait run during the slow unfold & butterfly flight */
+        document.body.classList.add('envelope-opened');
+
+        /* Butterfly emerges calmly once flaps part past center */
+        butterflyLaunchTimer = setTimeout(() => {
+          launchButterflyFlight();
+        }, 1450);
+
+        finishTimer = setTimeout(() => {
+          envelopeStage.classList.add('is-done');
+          replayIntroBtn.classList.add('visible');
+        }, 5800);
+      }
+
+      function replayEnvelope() {
+        clearTimeout(autoOpenTimer);
+        clearTimeout(butterflyLaunchTimer);
+        clearTimeout(finishTimer);
+        hasOpened = false;
+
+        window.scrollTo(0, 0);
+        replayIntroBtn.classList.remove('visible');
+        document.body.classList.remove('envelope-opened');
+        resetButterflyToCenter();
+
+        /* Temporarily suppress transitions so envelope snaps cleanly back to closed before next tap */
+        envelopeStage.classList.add('is-no-trans');
+        envelopeStage.classList.remove('is-done', 'is-opening');
+        void envelopeStage.offsetWidth;
+        envelopeStage.classList.remove('is-no-trans');
+      }
+
+      envelopeStage.addEventListener('click', openEnvelope);
+      envelopeStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+      replayIntroBtn.addEventListener('click', replayEnvelope);
+
+      /* Envelope remains closed on the M & S seal until the guest taps to open & start the music */
+
+      /* ----------------------------------------------------------
+         2. COUPLE VIDEO AUTOPLAY SILENTLY ON SCROLL
+      ---------------------------------------------------------- */
+      const videoCard = document.getElementById('video-placeholder');
+      const coupleVideo = document.getElementById('couple-video');
+      const videoPlayOverlay = document.getElementById('video-play-overlay');
+
+      if (videoCard && coupleVideo && videoPlayOverlay) {
+        const startVideoSilently = () => {
+          coupleVideo.muted = true;
+          const p = coupleVideo.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {});
+          }
+        };
+
+        videoPlayOverlay.addEventListener('click', startVideoSilently);
+
+        coupleVideo.addEventListener('play', () => {
+          videoCard.classList.add('is-playing');
+        });
+
+        coupleVideo.addEventListener('pause', () => {
+          if (coupleVideo.currentTime === 0 || coupleVideo.ended) {
+            videoCard.classList.remove('is-playing');
+          }
+        });
+
+        if ('IntersectionObserver' in window) {
+          const videoObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  if (coupleVideo.paused) {
+                    startVideoSilently();
+                  }
+                } else if (!coupleVideo.paused) {
+                  coupleVideo.pause();
+                }
+              });
+            },
+            { threshold: 0.42 }
+          );
+          videoObserver.observe(videoCard);
+        }
+      }
+
+      /* ----------------------------------------------------------
+         3. LEAFLET REAL MAP (ESRI KEYLESS STREET TILES) + CAR CONVERGENCE
+      ---------------------------------------------------------- */
+      const mapEl = document.getElementById('venue-map');
+      const carOverlay = document.getElementById('car-overlay');
+      const mapReplayBtn = document.getElementById('map-replay-btn');
+      let map = null;
+      let meetTimer = null;
+      let carSequenceStarted = false;
+
+      function centerMapForCars(animate) {
+        if (!map) return;
+        map.setView(VENUE_COORDS, 16, { animate: !!animate });
+        /* Shift map center slightly south (+28px) so Aqua House pin sits cleanly above the converging cars & heart */
+        map.panBy([0, 28], { animate: false });
+      }
+
+      if (typeof L !== 'undefined' && mapEl) {
+        map = L.map(mapEl, {
+          center: VENUE_COORDS,
+          zoom: 16,
+          zoomControl: false,
+          scrollWheelZoom: false
+        });
+
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }).addTo(map);
+
+        const aquaIcon = L.divIcon({
+          className: '',
+          html: '<div class="aqua-pin"><span class="aqua-pin-label">Aqua House</span><span class="aqua-pin-dot"></span></div>',
+          iconSize: [0, 0],
+          iconAnchor: [0, 0]
+        });
+
+        L.marker(VENUE_COORDS, { icon: aquaIcon }).addTo(map);
+        centerMapForCars(false);
+
+        map.on('dragstart zoomstart', () => {
+          if (carSequenceStarted) {
+            carOverlay.classList.add('is-hidden');
+          }
+        });
+      }
+
+      function playCarDrive() {
+        clearTimeout(meetTimer);
+        carSequenceStarted = true;
+        centerMapForCars(false);
+
+        carOverlay.classList.remove('is-hidden', 'is-driving', 'has-met');
+        void carOverlay.offsetWidth;
+
+        carOverlay.classList.add('is-driving');
+        meetTimer = setTimeout(() => {
+          carOverlay.classList.add('has-met');
+        }, 2100);
+      }
+
+      mapReplayBtn.addEventListener('click', playCarDrive);
+
+      /* ----------------------------------------------------------
+         4. SCROLL INTERSECTION OBSERVERS & SMOOTH TYPE TRANSITIONS
+      ---------------------------------------------------------- */
+      const typeLines = document.querySelectorAll('.type-line');
+      typeLines.forEach((el) => {
+        const rawText = el.textContent.trim();
+        el.setAttribute('aria-label', rawText);
+        el.textContent = '';
+        const words = rawText.split(/\s+/);
+        const totalChars = rawText.length;
+        const stepMs = Math.min(52, Math.max(28, Math.round(1150 / Math.max(totalChars, 1))));
+        let charIndex = 0;
+
+        words.forEach((word, wIdx) => {
+          const wordSpan = document.createElement('span');
+          wordSpan.style.display = 'inline-block';
+          wordSpan.style.whiteSpace = 'nowrap';
+          wordSpan.setAttribute('aria-hidden', 'true');
+
+          Array.from(word).forEach((ch) => {
+            const span = document.createElement('span');
+            span.className = 't-char';
+            span.textContent = ch;
+            span.style.transitionDelay = `${(charIndex * stepMs) / 1000}s`;
+            wordSpan.appendChild(span);
+            charIndex++;
+          });
+
+          el.appendChild(wordSpan);
+          if (wIdx < words.length - 1) {
+            el.appendChild(document.createTextNode(' '));
+            charIndex++;
+          }
+        });
+      });
+
+      const revealEls = document.querySelectorAll('.reveal, .script-write');
+      const mapCard = document.getElementById('map-card');
+      const calFrame = document.getElementById('calendar-frame');
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+
+        const mapObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !carSequenceStarted) {
+                setTimeout(playCarDrive, 260);
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.45 }
+        );
+        if (mapCard) mapObserver.observe(mapCard);
+
+        const calObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+        if (calFrame) calObserver.observe(calFrame);
+      } else {
+        revealEls.forEach((el) => el.classList.add('in-view'));
+        if (calFrame) calFrame.classList.add('in-view');
+        playCarDrive();
+      }
+      /* ----------------------------------------------------------
+         5. DAILY CALENDAR CROSS-OUT UNTIL DEC 20 (UPDATES AT 12:00 AM)
+      ---------------------------------------------------------- */
+      function updatePassedCalendarDays() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth(); // 11 = December
+        const date = now.getDate();
+
+        let lastCrossedDay = 0;
+        if (year > 2026 || (year === 2026 && month > 11)) {
+          lastCrossedDay = 19;
+        } else if (year === 2026 && month === 11) {
+          lastCrossedDay = Math.min(date, 19);
+        }
+
+        const dayEls = document.querySelectorAll('.cal-days .cal-day');
+        let idx = 0;
+        dayEls.forEach((el) => {
+          if (el.classList.contains('cal-day--wedding') || el.getAttribute('aria-hidden') === 'true') return;
+          const dayNum = parseInt(el.textContent.trim(), 10);
+          if (!dayNum || dayNum >= 20) return;
+
+          if (dayNum <= lastCrossedDay) {
+            if (!el.classList.contains('cal-day--passed')) {
+              el.classList.add('cal-day--passed');
+              el.setAttribute('aria-label', `December ${dayNum}, passed`);
+              if (!el.querySelector('.cal-cross-svg')) {
+                const svgNS = 'http://www.w3.org/2000/svg';
+                const svg = document.createElementNS(svgNS, 'svg');
+                svg.setAttribute('class', 'cal-cross-svg');
+                svg.setAttribute('viewBox', '0 0 28 28');
+                svg.setAttribute('aria-hidden', 'true');
+                const line = document.createElementNS(svgNS, 'path');
+                line.setAttribute('class', 'cal-cross-line');
+                line.setAttribute('d', 'M 4 23 Q 14 14 24 5');
+                line.style.setProperty('--cross-delay', `${0.18 + idx * 0.09}s`);
+                svg.appendChild(line);
+                el.appendChild(svg);
+              }
+            }
+            idx++;
+          }
+        });
+      }
+
+      function scheduleMidnightCrossUpdate() {
+        updatePassedCalendarDays();
+        const now = new Date();
+        const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2);
+        const msUntilMidnight = Math.max(1000, nextMidnight.getTime() - now.getTime());
+        setTimeout(() => {
+          scheduleMidnightCrossUpdate();
+        }, msUntilMidnight);
+      }
+
+      scheduleMidnightCrossUpdate();
+    })();
+  </script>
+</body>
+</html>
